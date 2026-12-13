@@ -124,10 +124,10 @@
     <div class="dash-wrap">
         <div class="dash-header">
             <div>
-                <h2 class="dash-title">&#9881;&#65039; MediSlot Admin &amp; Doctor Dashboard</h2>
+                <h2 class="dash-title"><svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg> MediSlot Admin &amp; Doctor Dashboard</h2>
                 <div class="dash-sub">Manage doctors, availability, 12-hour AM/PM schedules, digital prescriptions &amp; PDF reports</div>
             </div>
-            <div class="live-clock-pill">&#128337; <%: DateTime.Today.ToString("dd MMM yyyy") %> &bull; <%: DateTime.Now.ToString("hh:mm tt") %></div>
+            <div class="live-clock-pill"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> <%: DateTime.Today.ToString("dd MMM yyyy") %> &bull; <%: DateTime.Now.ToString("hh:mm tt") %></div>
         </div>
 
         <!-- Top KPI Summary Cards -->
@@ -340,7 +340,7 @@
         <asp:Panel ID="pnlTabPatients" runat="server" Visible="false">
 
             <asp:Panel ID="pnlPrescription" runat="server" Visible="false" CssClass="rx-panel">
-                <h3 style="margin-top:0; color:#0c4a6e;">&#128221; Digital Medical Prescription Pad (&#8478;)</h3>
+                <h3 style="margin-top:0; color:#0c4a6e;"><svg class="icon" aria-hidden="true"><use href="#icon-file-medical"></use></svg> Digital Medical Prescription Pad (Rx)</h3>
                 <asp:HiddenField ID="hfRxAppointmentID" runat="server" />
 
                 <div class="rx-header-bar">
@@ -400,7 +400,7 @@
                 </div>
 
                 <div class="action-group">
-                    <asp:Button ID="btnSaveRx" runat="server" Text="&#128190; Save Prescription" CssClass="btn btn-success" CausesValidation="false" OnClick="btnSaveRx_Click" />
+                    <span class="icon-button-wrap"><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><asp:Button ID="btnSaveRx" runat="server" Text="Save Prescription" CssClass="btn btn-success" CausesValidation="false" OnClick="btnSaveRx_Click" /></span>
                     <asp:Button ID="btnCancelRx" runat="server" Text="Close Pad" CssClass="btn btn-gray" CausesValidation="false" OnClick="btnCancelRx_Click" />
                 </div>
                 <asp:Label ID="lblRxMsg" runat="server" CssClass="status-banner" ForeColor="#dc2626" />
@@ -438,17 +438,17 @@
                                 <ItemTemplate>
                                     <%# (Eval("Prescription") == DBNull.Value || Eval("Prescription") == null || string.IsNullOrEmpty(Eval("Prescription").ToString())) 
                                         ? "<span style='color:#94a3b8; font-style:italic;'>Pending</span>" 
-                                        : "<span style='color:#166534; font-weight:700;'>&#9989; Issued</span>" %>
+                                        : "<span style='color:#166534; font-weight:700;'><svg class='icon' aria-hidden='true'><use href='#icon-check'></use></svg> Issued</span>" %>
                                 </ItemTemplate>
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="Doctor Actions &amp; PDF">
                                 <ItemTemplate>
                                     <div class="action-group" style="flex-wrap:nowrap;">
-                                        <asp:Button ID="btnRx" runat="server" Text="&#128221; Write Rx" CssClass="btn btn-primary" style="padding:7px 10px; font-size:12.5px;" CausesValidation="false"
-                                            CommandName="OpenRx" CommandArgument='<%# Eval("AppointmentID") %>' />
+                                        <span class="icon-button-wrap"><svg class="icon" aria-hidden="true"><use href="#icon-file-medical"></use></svg><asp:Button ID="btnRx" runat="server" Text="Write Rx" CssClass="btn btn-primary" style="padding:7px 10px; font-size:12.5px;" CausesValidation="false"
+                                            CommandName="OpenRx" CommandArgument='<%# Eval("AppointmentID") %>' /></span>
 
                                         <a href='<%# "PrescriptionPdf.aspx?id=" + Eval("AppointmentID") %>' target="_blank" class="btn btn-pdf">
-                                            &#128196; PDF
+                                            <svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg> PDF
                                         </a>
 
                                         <asp:Button ID="btnCancelSlot" runat="server" Text="Cancel" CssClass="btn btn-danger" CausesValidation="false"

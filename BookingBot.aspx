@@ -53,7 +53,7 @@
     <div class="chat-wrapper">
         <div class="chat-card">
             <div class="chat-card-header">
-                <h4>&#129302; MediSlot Appointment Assistant</h4>
+                <h4><svg class="icon" aria-hidden="true"><use href="#icon-bot"></use></svg> MediSlot Appointment Assistant</h4>
                 <span style="font-size:13px;"><%: DateTime.Today.ToString("dd MMM yyyy") %> &bull; <%: DateTime.Now.ToString("hh:mm tt") %></span>
             </div>
 
@@ -65,7 +65,7 @@
                         </div>
 
                         <asp:Panel ID="pnlStartBtn" runat="server" style="text-align:center; margin-bottom:14px;">
-                            <asp:Button ID="btnStartChat" runat="server" Text="&#9654; Start Appointment Booking" CssClass="start-btn" OnClick="btnStartChat_Click" />
+                            <span class="icon-button-wrap"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><asp:Button ID="btnStartChat" runat="server" Text="Start Appointment Booking" CssClass="start-btn" OnClick="btnStartChat_Click" /></span>
                         </asp:Panel>
 
                         <asp:Panel ID="pnlDoctorButtons" runat="server" Visible="false" CssClass="quick-choices">
@@ -81,9 +81,9 @@
                         <asp:Panel ID="pnlSlotButtons" runat="server" Visible="false" CssClass="quick-choices">
                             <asp:Repeater ID="rptSlotChoices" runat="server" OnItemCommand="rptSlotChoices_ItemCommand">
                                 <ItemTemplate>
-                                    <asp:Button ID="btnSlotChoice" runat="server" CssClass="choice-btn"
+                                    <span class="icon-button-wrap"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg><asp:Button ID="btnSlotChoice" runat="server" CssClass="choice-btn"
                                         CommandName="PickSlot" CommandArgument='<%# Container.DataItem %>'
-                                        Text='<%# "&#128337; " + Container.DataItem %>' />
+                                        Text='<%# Container.DataItem %>' /></span>
                                 </ItemTemplate>
                             </asp:Repeater>
                         </asp:Panel>
@@ -95,7 +95,7 @@
 
                         <div style="margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 12px; display:flex; flex-wrap:wrap; gap:8px;">
                             <a href="Default.aspx" class="btn-home">&larr; Back to Home</a>
-                            <asp:Button ID="btnRestart" runat="server" Text="&#8635; Start Over" CssClass="btn-restart" OnClick="btnRestart_Click" />
+                            <span class="icon-button-wrap"><svg class="icon" aria-hidden="true"><use href="#icon-rotate"></use></svg><asp:Button ID="btnRestart" runat="server" Text="Start Over" CssClass="btn-restart" OnClick="btnRestart_Click" /></span>
                         </div>
                     </ContentTemplate>
                 </asp:UpdatePanel>

@@ -55,7 +55,7 @@
             padding: 26px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
-        .feat-icon { font-size: 30px; margin-bottom: 12px; }
+        .feat-icon { width: 30px; height: 30px; color: #0077e6; margin-bottom: 12px; }
         .feat-card h3 { margin: 0 0 8px 0; font-size: 18px; color: #0f172a; }
         .feat-card p { margin: 0; font-size: 14.5px; color: #475569; line-height: 1.6; }
 
@@ -76,12 +76,12 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <section class="hero">
         <div class="hero-inner">
-            <div class="hero-pill">&#127973; Welcome to MediSlot Healthcare</div>
+            <div class="hero-pill"><svg class="icon" aria-hidden="true"><use href="#icon-hospital"></use></svg> Welcome to MediSlot Healthcare</div>
             <h1>Zero Waiting Room Delays with Smart 10-Minute Slots</h1>
             <p>Check live doctor availability, book an instant 10-minute consultation with our automated assistant, and receive digital prescriptions.</p>
             <div class="hero-actions">
-                <a href="BookingBot.aspx" class="btn-hero-primary">&#129302; Book 10-Min Appointment</a>
-                <a href="AvailableDoctors.aspx" class="btn-hero-secondary">&#128104;&#8205;&#9877;&#65039; View Today's Doctors</a>
+                <a href="BookingBot.aspx" class="btn-hero-primary"><svg class="icon" aria-hidden="true"><use href="#icon-bot"></use></svg> Book 10-Min Appointment</a>
+                <a href="AvailableDoctors.aspx" class="btn-hero-secondary"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> View Today's Doctors</a>
             </div>
         </div>
     </section>
@@ -89,17 +89,17 @@
     <section class="features-wrap">
         <div class="features-grid">
             <div class="feat-card">
-                <div class="feat-icon">&#9201;&#65039;</div>
+                <svg class="feat-icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
                 <h3>Real-Time 10-Min Slots</h3>
                 <p>Live clock validation ensures expired shifts are automatically closed and only upcoming open slots can be reserved.</p>
             </div>
             <div class="feat-card">
-                <div class="feat-icon">&#129302;</div>
+                <svg class="feat-icon" aria-hidden="true"><use href="#icon-bot"></use></svg>
                 <h3>Guided Booking Bot</h3>
                 <p>Select your doctor, pick an available 12-hour AM/PM slot, and receive instant email confirmation in seconds.</p>
             </div>
             <div class="feat-card">
-                <div class="feat-icon">&#128196;</div>
+                <svg class="feat-icon" aria-hidden="true"><use href="#icon-file-medical"></use></svg>
                 <h3>Digital Rx &amp; PDF</h3>
                 <p>Doctors issue structured prescriptions with dosage schedules and downloadable A4 PDF reports from the Admin Dashboard.</p>
             </div>

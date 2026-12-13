@@ -27,7 +27,7 @@ namespace MediSlot
         private void InitBot()
         {
             Session["ChatStep"] = "Start";
-            Session["ChatHtml"] = $"<div class='chat-message bot-message'><strong>MediSlot Bot:</strong> Welcome! &#128075; Current time is <strong>{DateTime.Now:hh:mm tt}</strong>. Click <strong>Start Appointment Booking</strong> below to view doctors available right now.</div>";
+            Session["ChatHtml"] = $"<div class='chat-message bot-message'><strong>MediSlot Bot:</strong> Welcome! Current time is <strong>{DateTime.Now:hh:mm tt}</strong>. Click <strong>Start Appointment Booking</strong> below to view doctors available right now.</div>";
             litChatHistory.Text = Session["ChatHtml"].ToString();
 
             pnlStartBtn.Visible = true;
@@ -270,7 +270,7 @@ namespace MediSlot
 
             string summaryCard = $@"
                 <div class='chat-message success-message'>
-                    <strong>&#9989; MediSlot Appointment Confirmed! (Booking ID: #MS-{appointmentId:D4})</strong><br/><br/>
+                    <strong><svg class='icon' aria-hidden='true'><use href='#icon-check'></use></svg> MediSlot Appointment Confirmed! (Booking ID: #MS-{appointmentId:D4})</strong><br/><br/>
                     <strong>Clinic:</strong> {HttpUtility.HtmlEncode(clinicDisplay)}<br/>
                     <strong>Patient:</strong> {HttpUtility.HtmlEncode(fullName)} (Age: {age})<br/>
                     <strong>Contact:</strong> {HttpUtility.HtmlEncode(phone)} | {HttpUtility.HtmlEncode(email)}<br/>
@@ -324,7 +324,7 @@ namespace MediSlot
                     <tr>
                         <td style='background:linear-gradient(135deg, #0f172a 0%, #0077e6 100%); padding:26px 28px; text-align:left;'>
                             <div style='font-size:22px; font-weight:800; color:#ffffff; letter-spacing:-0.3px;'>
-                                &#127973; MediSlot <span style='font-weight:400; color:#bae6fd;'>Healthcare</span>
+                                MediSlot <span style='font-weight:400; color:#bae6fd;'>Healthcare</span>
                             </div>
                             <div style='font-size:13px; color:#e0f2fe; margin-top:4px;'>
                                 {safeClinic} &bull; Smart 10-Minute Slot System
@@ -336,7 +336,7 @@ namespace MediSlot
                     <tr>
                         <td style='padding:26px 28px 10px 28px;'>
                             <div style='display:inline-block; background-color:#dcfce7; color:#166534; font-size:12px; font-weight:700; padding:6px 12px; border-radius:20px; text-transform:uppercase; letter-spacing:0.5px;'>
-                                &#9989; Appointment Confirmed
+                                Appointment Confirmed
                             </div>
                             <h2 style='margin:14px 0 8px 0; font-size:21px; color:#0f172a;'>
                                 Hello {safePatient},
@@ -355,7 +355,7 @@ namespace MediSlot
                                     <td style='padding:16px 20px; width:55%;'>
                                         <div style='font-size:11.5px; font-weight:700; color:#1d4ed8; text-transform:uppercase;'>Scheduled Date &amp; Slot</div>
                                         <div style='font-size:16px; font-weight:800; color:#0f172a; margin-top:4px;'>{apptDateStr}</div>
-                                        <div style='font-size:18px; font-weight:800; color:#0077e6; margin-top:2px;'>&#128337; {safeSlot} (10 Mins)</div>
+                                        <div style='font-size:18px; font-weight:800; color:#0077e6; margin-top:2px;'>{safeSlot} (10 Mins)</div>
                                     </td>
                                     <td style='padding:16px 20px; width:45%; border-left:1px solid #bfdbfe; text-align:right; vertical-align:middle;'>
                                         <div style='font-size:11.5px; font-weight:700; color:#64748b; text-transform:uppercase;'>Booking Reference</div>
@@ -435,11 +435,11 @@ namespace MediSlot
                     }
                 }
 
-                return "&#128231; Formatted confirmation email sent to <strong>" + HttpUtility.HtmlEncode(toEmail) + "</strong>.";
+                return "<svg class='icon' aria-hidden='true'><use href='#icon-mail'></use></svg> Formatted confirmation email sent to <strong>" + HttpUtility.HtmlEncode(toEmail) + "</strong>.";
             }
             catch (Exception ex)
             {
-                return "&#128190; Booking saved in database (SMTP notice: " + HttpUtility.HtmlEncode(ex.Message) + ").";
+                return "<svg class='icon' aria-hidden='true'><use href='#icon-database'></use></svg> Booking saved in database (SMTP notice: " + HttpUtility.HtmlEncode(ex.Message) + ").";
             }
         }
 

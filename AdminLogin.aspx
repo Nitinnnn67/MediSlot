@@ -93,7 +93,7 @@
     <div class="login-wrap">
         <div class="login-card">
             <div class="login-logo">
-                <h2>&#128274; MediSlot Admin Sign In</h2>
+                <h2><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg> MediSlot Admin Sign In</h2>
                 <p>Authorized Clinic Staff &amp; Doctors Only</p>
             </div>
 

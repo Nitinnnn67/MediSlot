@@ -31,8 +31,8 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="page-wrap">
         <div class="page-header">
-            <h2>&#128104;&#8205;&#9877;&#65039; MediSlot — Today's Doctors (<%: DateTime.Today.ToString("dd MMM yyyy") %>)</h2>
-            <div class="live-badge">&#128337; Live Time: <%: DateTime.Now.ToString("hh:mm tt") %></div>
+            <h2><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> MediSlot — Today's Doctors (<%: DateTime.Today.ToString("dd MMM yyyy") %>)</h2>
+            <div class="live-badge"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Live Time: <%: DateTime.Now.ToString("hh:mm tt") %></div>
         </div>
 
         <asp:Repeater ID="rptDoctors" runat="server">

@@ -6,6 +6,8 @@
     <title>Medical Prescription PDF — MediSlot</title>
     <style>
         * { box-sizing: border-box; }
+        .icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
         body { font-family: 'Segoe UI', Arial, sans-serif; background: #e2e8f0; margin: 0; padding: 20px; color: #0f172a; }
         .toolbar { max-width: 820px; margin: 0 auto 16px auto; display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: white; padding: 12px 20px; border-radius: 8px; }
         .btn-print { background: #16a34a; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; }
@@ -49,15 +51,21 @@
 </head>
 <body>
     <form id="form1" runat="server">
+        <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M8 13h8m-8 4h8" /></symbol>
+            <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" /></symbol>
+            <symbol id="icon-hospital" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5h14v16M9 5V3h6v2M12 8v6M9 11h6M8 17h2m4 0h2" /></symbol>
+            <symbol id="icon-file-medical" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5m-5 4v6m-3-3h6" /></symbol>
+        </svg>
         <div class="toolbar">
-            <span>&#128196; Digital Medical Prescription Preview</span>
-            <button type="button" class="btn-print" onclick="window.print();">&#11015;&#65039; Download / Save as PDF</button>
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg> Digital Medical Prescription Preview</span>
+            <button type="button" class="btn-print" onclick="window.print();"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg> Download / Save as PDF</button>
         </div>
 
         <div class="rx-sheet">
             <div class="clinic-header">
                 <div>
-                    <h1 class="clinic-name">&#127973; <asp:Label ID="lblClinicName" runat="server" /></h1>
+                    <h1 class="clinic-name"><svg class="icon" aria-hidden="true"><use href="#icon-hospital"></use></svg> <asp:Label ID="lblClinicName" runat="server" /></h1>
                     <div class="clinic-city"><asp:Label ID="lblClinicCity" runat="server" /> | 10-Minute Smart Healthcare Clinic</div>
                 </div>
                 <div class="doc-info">
@@ -80,7 +88,7 @@
             </asp:Panel>
 
             <!-- Prescribed Medicines Table -->
-            <div class="rx-symbol">&#8478; <span>Prescribed Medicines</span></div>
+            <div class="rx-symbol"><svg class="icon" aria-hidden="true"><use href="#icon-file-medical"></use></svg> <span>Prescribed Medicines</span></div>
 
             <asp:Panel ID="pnlMedTable" runat="server" Visible="false">
                 <table class="med-table">

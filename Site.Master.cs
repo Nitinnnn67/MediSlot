@@ -14,7 +14,8 @@ namespace MediSlot
             HighlightActiveNav();
 
             bool isAdmin = Session["IsAdminAuthenticated"] != null && (bool)Session["IsAdminAuthenticated"];
-            lnkAdmin.Text = isAdmin ? "&#9881;&#65039; Admin Dashboard" : "&#128274; Admin Portal";
+            lnkAdmin.Text = "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#icon-settings\"></use></svg> " +
+                (isAdmin ? "Admin Dashboard" : "Admin Portal");
             lnkAdmin.NavigateUrl = isAdmin ? "~/AdminPanel.aspx" : "~/AdminLogin.aspx";
             btnLogout.Visible = isAdmin;
 

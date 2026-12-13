@@ -1,5 +1,5 @@
 @"
-# 🏥 MediSlot — Smart 10-Minute Clinic Appointment & Digital Prescription System
+#  MediSlot — Smart 10-Minute Clinic Appointment & Digital Prescription System
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-medislot.runasp.net-0077e6?style=for-the-badge)](https://medislot.runasp.net/Default.aspx)
 [![Framework](https://img.shields.io/badge/ASP.NET%20WebForms-.NET%204.7.2-512bd4?style=for-the-badge)](#technology-stack)
@@ -9,7 +9,7 @@
 
 ---
 
-## 📌 Overview & Problem Statement
+##  Overview & Problem Statement
 
 Traditional outpatient clinics and polyclinics rely heavily on walk-in registers, phone-call bookings, and static online forms that ignore real-time doctor shift status. This leads to:
 - **Long Waiting Room Delays:** Unstructured appointment durations create bottlenecks and overcrowded waiting rooms.
@@ -20,7 +20,7 @@ Traditional outpatient clinics and polyclinics rely heavily on walk-in registers
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### 1. Multi-Tenant Clinic Branch Switcher (`Site.Master`)
 - Supports multiple clinic locations (e.g., *CityCare Clinic, Pune* and *MediSlot Central Clinic, Mumbai*) from a unified sticky navigation bar.
@@ -46,7 +46,7 @@ Traditional outpatient clinics and polyclinics rely heavily on walk-in registers
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Layer | Technologies Used |
 | :--- | :--- |
@@ -57,7 +57,7 @@ Traditional outpatient clinics and polyclinics rely heavily on walk-in registers
 
 ---
 
-## 🗄️ Database Schema
+##  Database Schema
 
 MediSlot uses 5 normalized relational tables:
 1. **`Clinics`** — Stores multi-tenant clinic branches (`ClinicID`, `ClinicName`, `City`).
@@ -68,7 +68,7 @@ MediSlot uses 5 normalized relational tables:
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 MediSlot/
