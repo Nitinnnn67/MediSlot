@@ -1,0 +1,313 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="MediSlot.Site" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediSlot — Smart Multi-Tenant Clinic Portal</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            background: #f1f5f9;
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        form { display: flex; flex-direction: column; min-height: 100vh; }
+        main { flex: 1; width: 100%; }
+
+        /* ========================================================= */
+        /* RESPONSIVE NAVBAR (DESKTOP, TABLET & MOBILE DRAWER)       */
+        /* ========================================================= */
+        .navbar-outer {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+        .navbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Brand Logo */
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0077e6;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            letter-spacing: -0.4px;
+            white-space: nowrap;
+        }
+        .brand-icon {
+            background: linear-gradient(135deg, #0077e6, #0284c7);
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 2px 6px rgba(0, 119, 230, 0.25);
+        }
+        .brand span { color: #0f172a; }
+
+        /* Hamburger Button (Hidden on Desktop, Shown on Tablet/Mobile) */
+        .mobile-toggle {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            width: 42px;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: 0.15s;
+        }
+        .mobile-toggle:hover { background: #e0f2fe; border-color: #0077e6; color: #0077e6; }
+
+        /* Collapsible Menu Container */
+        .nav-collapse {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            gap: 16px;
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 14px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 8px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-link:hover { background: #f1f5f9; color: #0077e6; }
+        .nav-link.active { background: #e0f2fe; color: #0077e6; font-weight: 700; }
+
+        /* Right Action Buttons & Clinic Selector */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .clinic-picker-box {
+            display: inline-flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0 8px;
+        }
+        .clinic-picker-box span { font-size: 14px; margin-right: 4px; }
+        .tenant-select {
+            border: none;
+            background: transparent;
+            padding: 8px 4px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f172a;
+            cursor: pointer;
+            max-width: 210px;
+        }
+        .tenant-select:focus { outline: none; }
+
+        /* Proper Navbar Buttons */
+        .nav-btn {
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 9px 15px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+        .nav-btn-cta {
+            background: #16a34a;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+        }
+        .nav-btn-cta:hover { background: #15803d; }
+
+        .nav-btn-admin {
+            background: #0f172a;
+            color: #ffffff;
+        }
+        .nav-btn-admin:hover { background: #0077e6; }
+
+        .nav-btn-logout {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+        .nav-btn-logout:hover { background: #dc2626; color: #ffffff; }
+
+        /* Footer */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            padding: 18px 16px;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 48px;
+        }
+
+        /* ========================================================= */
+        /* TABLET & MOBILE BREAKPOINTS (<= 980px)                    */
+        /* ========================================================= */
+        @media (max-width: 980px) {
+            .navbar-inner { flex-wrap: wrap; padding: 12px 16px; }
+            .mobile-toggle { display: inline-flex; }
+
+            .nav-collapse {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                border-top: 1px solid #e2e8f0;
+                padding-top: 14px;
+                margin-top: 4px;
+                gap: 12px;
+            }
+            .nav-collapse.open { display: flex; }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+                margin-left: 0;
+                gap: 6px;
+            }
+            .nav-link { padding: 11px 14px; font-size: 14.5px; }
+
+            .nav-actions {
+                flex-direction: column;
+                align-items: stretch;
+                border-top: 1px solid #f1f5f9;
+                padding-top: 12px;
+                gap: 8px;
+            }
+            .clinic-picker-box { width: 100%; padding: 2px 10px; }
+            .tenant-select { width: 100%; max-width: none; padding: 9px 4px; }
+            .nav-btn { width: 100%; padding: 11px 15px; font-size: 14px; }
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+
+        <header class="navbar-outer">
+            <div class="navbar-inner">
+                <!-- Brand Logo -->
+                <a href="Default.aspx" class="brand">
+                    <span class="brand-icon">&#127973;</span>
+                    Medi<span>Slot</span>
+                </a>
+
+                <!-- Mobile / Tablet Hamburger Toggle Button -->
+                <button type="button" id="btnMobileMenu" class="mobile-toggle" aria-label="Toggle Navigation" onclick="toggleNavbarMenu()">
+                    &#9776;
+                </button>
+
+                <!-- Collapsible Navigation Links & Action Buttons -->
+                <div id="navCollapseMenu" class="nav-collapse">
+                    <nav class="nav-links">
+                        <asp:HyperLink ID="lnkHome" runat="server" NavigateUrl="~/Default.aspx" CssClass="nav-link">
+                            &#127968; Home
+                        </asp:HyperLink>
+                        <asp:HyperLink ID="lnkDoctors" runat="server" NavigateUrl="~/AvailableDoctors.aspx" CssClass="nav-link">
+                            &#128104;&#8205;&#9877;&#65039; Today's Doctors
+                        </asp:HyperLink>
+                        <asp:HyperLink ID="lnkBot" runat="server" NavigateUrl="~/BookingBot.aspx" CssClass="nav-link">
+                            &#129302; Chatbot Booking
+                        </asp:HyperLink>
+                    </nav>
+
+                    <div class="nav-actions">
+                        <!-- Clinic Branch Selector -->
+                        <div class="clinic-picker-box" title="Select Clinic Branch">
+                            <span>&#128205;</span>
+                            <asp:DropDownList ID="ddlTenantClinic" runat="server" CssClass="tenant-select" AutoPostBack="true"
+                                OnSelectedIndexChanged="ddlTenantClinic_SelectedIndexChanged" />
+                        </div>
+
+                        <!-- Quick Book CTA Button -->
+                        <a href="BookingBot.aspx" class="nav-btn nav-btn-cta">
+                            + Book 10-Min Slot
+                        </a>
+
+                        <!-- Admin Login / Dashboard Button -->
+                        <asp:HyperLink ID="lnkAdmin" runat="server" NavigateUrl="~/AdminLogin.aspx" CssClass="nav-btn nav-btn-admin">
+                            &#128274; Admin Portal
+                        </asp:HyperLink>
+
+                        <!-- Logout Button (Visible when Admin is logged in) -->
+                        <asp:LinkButton ID="btnLogout" runat="server" Visible="false" CausesValidation="false" OnClick="btnLogout_Click" CssClass="nav-btn nav-btn-logout">
+                            &#128682; Logout
+                        </asp:LinkButton>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="footer">
+            &copy; 2026 <strong>MediSlot</strong> — Smart 10-Minute Medical Appointment &amp; Prescription System
+        </footer>
+    </form>
+
+    <script type="text/javascript">
+        function toggleNavbarMenu() {
+            var menu = document.getElementById('navCollapseMenu');
+            var btn = document.getElementById('btnMobileMenu');
+            if (!menu || !btn) return;
+
+            menu.classList.toggle('open');
+            btn.innerHTML = menu.classList.contains('open') ? '&#10005;' : '&#9776;';
+        }
+    </script>
+</body>
+</html>

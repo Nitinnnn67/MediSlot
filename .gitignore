@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+.vs/
+*.user
+*.suo
+*.PublishSettings
+Properties/PublishProfiles/*.pubxml.user
+Web.config
+Web.Release.config
